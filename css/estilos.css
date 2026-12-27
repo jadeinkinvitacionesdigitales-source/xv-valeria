@@ -1,0 +1,241 @@
+:root{--noche:#05030a;--mezcla:#a777b8;--violeta:#2a0c47;--oro:#b8893a;--oro-claro:#fdeab5;--rosa:#f6bfd6;--crema:#fdf3e2;--tinta:#3f1260;
+  --f-titulo:"Cinzel",Georgia,serif;--f-script:"Great Vibes",cursive;--f-texto:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--mezcla);color:var(--tinta);font-family:var(--f-texto);font-weight:600}
+body.bloqueado{overflow:hidden;height:100svh}
+main{max-width:480px;margin:0 auto;overflow:hidden;container-type:inline-size;text-align:center}
+img{display:block;max-width:100%}
+section{position:relative}
+.centro{position:relative;display:flex;flex-direction:column;align-items:center;gap:4.5cqw;width:100%}
+
+h1{font-family:var(--f-script);font-weight:400;font-size:23cqw;line-height:1.1;color:var(--oro-claro);text-shadow:0 0 18px #ffb84d80,0 3px 12px #000}
+h2{font-family:var(--f-titulo);font-weight:600;font-size:6cqw;letter-spacing:.14em;text-transform:uppercase;color:#8a5a0c;line-height:1.35}
+.script{font-family:var(--f-script);font-weight:400;font-size:10cqw;line-height:1.2;color:#5a1a6e}
+.texto{font-size:5cqw;line-height:1.5;max-width:84%}
+.etiqueta{font-family:var(--f-titulo);font-weight:600;font-size:3.6cqw;letter-spacing:.24em;text-transform:uppercase;color:#8a5a0c}
+.nombres{font-family:var(--f-script);font-weight:400;font-size:9.5cqw;line-height:1.2;color:#7a2e96}
+.nombres span{font-size:6cqw;color:var(--oro)}
+.fecha-corta{font-family:var(--f-titulo);font-size:5cqw;letter-spacing:.24em}
+
+/* Cada fondo llena la pantalla mientras se recorre su zona y se funde con el siguiente */
+main{overflow:clip}
+.zona{position:relative;padding:44cqw 0 26cqw}
+.tela{position:absolute;left:0;right:0;top:-24cqw;bottom:-24cqw;-webkit-mask-image:linear-gradient(transparent,#000 48cqw,#000 calc(100% - 48cqw),transparent);mask-image:linear-gradient(transparent,#000 48cqw,#000 calc(100% - 48cqw),transparent)}
+.vista{position:sticky;top:0;height:100vh;height:100lvh;background:center/cover no-repeat}
+.v-lago{background-image:url(../img/lago.jpg);background-position:35% center}
+.v-noche{background-image:url(../img/noche.jpg);background-position:62% center}
+.v-jardin{background-image:url(../img/jardin.jpg)}
+/* La torre del arco se funde encima (despedida) o debajo (portada) del fondo vecino */
+.portada::before,.cierre::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:url(../img/torre.jpg) center/cover no-repeat;pointer-events:none}
+.portada::before{-webkit-mask-image:linear-gradient(#000 calc(100% - 30cqw),transparent);mask-image:linear-gradient(#000 calc(100% - 30cqw),transparent)}
+.cierre::before{top:-24cqw;-webkit-mask-image:linear-gradient(transparent,#000 48cqw);mask-image:linear-gradient(transparent,#000 48cqw)}
+.arco{position:relative;z-index:3}
+.centro{z-index:3}
+
+/* Portada: texto dentro del arco */
+.portada{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:0 9% 6svh 24%}
+.arco{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.arco .etiqueta{font-size:3.6cqw}
+.portada h1{color:#5a1a6e;text-shadow:none;font-family:var(--f-script);font-weight:400;font-size:19cqw;line-height:1.25}
+.apellido{font-family:var(--f-titulo);font-size:3.6cqw;letter-spacing:.14em;text-transform:uppercase}
+.mes{font-family:var(--f-titulo);font-size:5.4cqw;letter-spacing:.3em;text-transform:uppercase;margin-top:8cqw}
+.dia{font-family:var(--f-titulo);font-weight:700;font-size:20cqw;line-height:1}
+.anio{font-family:var(--f-titulo);font-size:5.4cqw;letter-spacing:.35em}
+.ciudad{font-style:italic;font-size:5.6cqw;margin-top:8cqw}
+
+/* Cada bloque es un arco claro sobre el fondo, que se sigue viendo alrededor */
+.hoja{z-index:1;margin:0 8cqw 40cqw;padding:17cqw 3cqw 10cqw;background:#fff8f4e0;border:1px solid var(--oro);border-radius:44cqw 44cqw 22px 22px;box-shadow:0 0 30px #ffdf9c99,0 14px 34px #3f126040}
+/* Despedida sin marco, dentro del arco de la imagen (como la portada) */
+.cierre{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:0 9% 6svh 24%}
+.cierre .texto{max-width:100%}
+.sol{width:66%;filter:drop-shadow(0 0 14px #ffd98a)}
+.conteo{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5cqw;width:100%}
+.conteo div{aspect-ratio:1;border-radius:50%;border:2px solid var(--oro);background:var(--crema);color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 18px #ffce6b88}
+.conteo b{font-family:var(--f-titulo);font-size:6.4cqw}
+.conteo small{font-size:2.8cqw;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:1cqw}
+
+.dato{font-family:var(--f-titulo);font-weight:700;font-size:5.8cqw;line-height:1.35}
+.direccion{font-size:4.7cqw;text-wrap:balance;line-height:1.35;font-weight:700}
+.sobre-regalo{width:34cqw;filter:drop-shadow(0 6px 10px #6b2a9333)}
+
+.formulario{display:grid;gap:10px;width:100%;max-width:400px;padding:20px 18px;background:var(--crema);color:var(--tinta);border:1px solid var(--oro);border-radius:18px;box-shadow:0 18px 40px #0007}
+.formulario label{font-family:var(--f-titulo);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.formulario input{width:100%;font-family:var(--f-texto);font-weight:600;font-size:18px;color:var(--tinta);background:#fff;border:1px solid #c79d55;border-radius:10px;padding:10px 12px}
+.aviso:empty{display:none}
+.separador{width:30%;margin-top:6cqw}
+
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;justify-self:center;font-family:var(--f-titulo);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#2a0c47;background:linear-gradient(#ffe9ae,#d9a94c);border:1px solid #fff1c4;border-radius:999px;padding:14px 24px;box-shadow:0 0 22px #ffce6b66;cursor:pointer}
+.boton:focus-visible,.formulario input:focus-visible{outline:2px solid var(--rosa);outline-offset:3px}
+
+.firma{font-size:18cqw}
+
+#intro{position:fixed;inset:0;z-index:50;background:#1c0a33;transition:opacity 1.2s ease}
+#intro.fuera{opacity:0;pointer-events:none}
+#intro video{width:100%;height:100%;object-fit:cover;display:block}
+.intro-toque{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 16px max(8svh,32px)}
+.pastilla,.saltar{font-family:var(--f-titulo);color:var(--crema);border:1px solid #fdeab5aa;background:#2a0c47cc;border-radius:999px}
+.pastilla{font-size:15px;letter-spacing:.08em;padding:13px 24px;animation:latido 2.4s ease-in-out infinite}
+.saltar{position:absolute;top:16px;right:16px;font-size:12px;letter-spacing:.25em;padding:9px 18px;cursor:pointer}
+
+.musica{position:fixed;right:14px;bottom:14px;z-index:40;width:50px;height:50px;border-radius:50%;border:1px solid var(--oro);background:#2a0c47d9;color:var(--oro-claro);font-size:24px;opacity:0;pointer-events:none;cursor:pointer}
+.musica.visible{opacity:.7;pointer-events:auto}
+.musica.sonando{opacity:1}
+
+.revela{opacity:0;translate:0 26px;transition:opacity 1s,translate 1s}
+.revela.visto{opacity:1;translate:0 0}
+.flota{animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-8px)}}
+@keyframes latido{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revela{opacity:1;translate:0}}
+
+/* Faroles y destellos: encima del contenido, sin bloquear los toques */
+.luces{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:480px;height:100%;z-index:30;pointer-events:none}
+/* Resplandor que respira en el sol y los botones */
+.sol{animation:brillo 4s ease-in-out infinite}
+.boton{animation:halo 3s ease-in-out infinite}
+@keyframes brillo{50%{filter:drop-shadow(0 0 40px #ffd98a)}}
+@keyframes halo{50%{box-shadow:0 0 34px #ffce6bcc}}
+
+/* Código QR de la galería */
+.qr{display:flex;flex-direction:column;align-items:center;gap:8px;width:56%;padding:10px 10px 12px;background:#fff;border:2px solid var(--oro);border-radius:18px;color:var(--tinta);box-shadow:0 0 26px #ffce6b66}
+.qr img{width:100%}
+.qr figcaption{font-family:var(--f-titulo);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* Pase personal */
+.pase{font-size:5cqw;line-height:1.4;max-width:86%;border:1px dashed var(--oro);border-radius:12px;padding:10px 16px}
+
+/* Color reservado para la quinceañera */
+.muestra{width:15cqw;height:15cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9d6fb,#a56cd6 55%,#5b1f86);border:2px solid var(--oro-claro);box-shadow:0 0 22px #c9a3ee99}
+
+.formulario fieldset{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;border:0}
+.formulario legend{width:100%;margin-bottom:6px;font-family:var(--f-titulo);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.formulario fieldset label{font-family:var(--f-texto);font-size:18px;letter-spacing:0;text-transform:none}
+.formulario input[type=radio]{width:auto;accent-color:#5b2387}
+#cajaPax{display:grid;gap:10px}
+#galeria{gap:4.5cqw}
+.torre::before,.torre::after{content:"";position:absolute;left:0;right:0;height:14cqw;z-index:1;pointer-events:none}
+.torre::before{top:0;background:linear-gradient(var(--noche),transparent)}
+.torre::after{bottom:0;background:linear-gradient(transparent,var(--noche))}
+.zona .hoja:last-of-type{margin-bottom:0}
+
+/* Textos encajados en los arcos: la curva es más baja y el contenido no la toca */
+.hoja{border-radius:38cqw 38cqw 22px 22px;padding:19cqw 4cqw 11cqw}
+.hoja .texto{max-width:92%;font-size:4.9cqw;text-wrap:balance}
+.hoja .script{max-width:86%;font-size:9cqw;text-wrap:balance}
+.hoja h2{max-width:86%;text-wrap:balance;letter-spacing:.1em}
+.hoja .formulario{max-width:100%;padding:18px 14px}
+.hoja .conteo{width:94%}
+
+/* Interacciones */
+.portada{cursor:pointer}
+.pista{margin-top:7cqw;font-size:4cqw;font-style:italic;animation:latido 2.4s ease-in-out infinite}
+.abre-sobre{position:relative;border:0;background:none;cursor:pointer;perspective:600px;padding-top:2cqw}
+.abre-sobre .sobre-regalo{position:relative;transition:transform .5s}
+.abre-sobre.abierto .sobre-regalo{transform:translateY(5cqw) scale(1.08)}
+.nota{position:absolute;left:12%;right:12%;top:30%;padding:2cqw 0;background:#fff;border:1px solid var(--oro);border-radius:8px;font-family:var(--f-script);font-size:7cqw;color:#5a1a6e;transition:transform .7s,opacity .5s;opacity:0}
+.abre-sobre.abierto .nota{transform:translateY(-8cqw);opacity:1}
+.toca{font-style:italic;font-size:4cqw;margin-top:2cqw}
+.formulario textarea{width:100%;resize:vertical;font-family:var(--f-texto);font-weight:600;font-size:18px;color:var(--tinta);background:#fff;border:1px solid #c79d55;border-radius:10px;padding:10px 12px}
+.boton:active,.conteo div:active{scale:.94}
+.conteo div{transition:scale .2s}
+
+/* Sin marcos: letra clara con sombra sobre los fondos y un velo suave sin bordes */
+.hoja{margin:0 0 40cqw;padding:14cqw 6cqw;background:none;border:0;border-radius:0;box-shadow:none}
+.hoja::before{content:"";position:absolute;inset:-10cqw 0;background:rgba(36,10,58,.5);pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 22cqw,#000 calc(100% - 22cqw),transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 22cqw,#000 calc(100% - 22cqw),transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+.hoja>.centro{color:#fffaf0;text-shadow:0 1px 2px #1d0630,0 0 8px #1d0630,0 0 18px #1d0630cc}
+.hoja .script,.hoja .firma{color:#fff1c9}
+.hoja h2,.hoja .etiqueta{color:#ffdf94}
+.hoja .nombres{color:#ffd9ec}
+.hoja .nombres span{color:#ffdf94}
+.hoja .texto{font-weight:700}
+.hoja .formulario,.hoja .conteo div,.hoja .boton{text-shadow:none}
+.hoja .formulario{color:var(--tinta);background:#fdf3e2e6;border:0;box-shadow:0 10px 28px #1d063066}
+.zona .hoja:last-of-type{margin-bottom:0}
+
+/* Fecha para raspar */
+.raspa{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:6cqw;padding:4cqw 5cqw;width:50cqw}
+.raspa .mes{margin-top:0}
+.raspa canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;box-shadow:0 4px 16px #3f126055;touch-action:none;cursor:grab;transition:opacity .9s}
+.raspa canvas.fuera{opacity:0;pointer-events:none}
+
+/* Brillo al descubrir la fecha */
+.raspa.brilla{animation:destello 2.2s ease-in-out infinite}
+.raspa.brilla .dia{animation:dorado 2.2s ease-in-out infinite}
+.raspa.brilla::after{content:"✨";position:absolute;top:-2cqw;right:0;font-size:8cqw;animation:latido 1.4s ease-in-out infinite}
+.raspa{border-radius:50%}
+@keyframes destello{0%,100%{box-shadow:0 0 22px 6px #ffd76a66,inset 0 0 18px #ffe9a866}50%{box-shadow:0 0 48px 18px #ffcf4dcc,inset 0 0 30px #fff3c4}}
+@keyframes dorado{50%{text-shadow:0 0 14px #ffcf4d,0 0 30px #ffd76a}}
+.raspa canvas{border-radius:16px}
+
+/* Portada y despedida centradas: la imagen se corre para que el arco quede al medio */
+.portada,.cierre{padding:4svh 12% 6svh}
+.portada::before,.cierre::before{background-position:72% center}
+.arco,.cierre .centro{text-align:center;align-items:center}
+.arco .etiqueta,.mes,.anio,.apellido,.cierre .fecha-corta{padding-left:.24em}
+.mes,.ciudad{margin-top:4cqw}
+.arco .raspa{margin-top:4cqw}
+.guardar{margin-top:5cqw}
+.arco .pista{margin-top:4cqw}
+.qr{text-decoration:none;text-shadow:none}
+.qr span{font-family:var(--f-titulo);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.raspa .mes{margin-top:0}
+
+/* Fecha separada del nombre, con su botón justo debajo */
+.arco .raspa{margin-top:11cqw}
+.arco .guardar{margin-top:4cqw}
+.arco .ciudad{margin-top:5cqw}
+
+/* Portada: solo título, nombre, ciudad y aviso. La fecha va en la pantalla siguiente */
+.arco .ciudad{margin-top:14cqw}
+.arco .pista{margin-top:10cqw}
+.fecha-raspa{min-height:100svh;display:flex;align-items:center;justify-content:center}
+.fecha-raspa .raspa{margin-top:2cqw;width:62cqw}
+.fecha-raspa .guardar{margin-top:4cqw}
+.zona:first-of-type{padding-top:10cqw}
+
+/* Portada repartida en toda la pantalla, con letra más grande */
+.portada,.cierre{padding:0 10%}
+.portada{align-items:stretch;justify-content:center}
+.portada .arco{min-height:100vh;min-height:100svh;justify-content:center;padding:6svh 0 8svh}
+.portada .arco .etiqueta{font-size:4.8cqw}
+.portada h1{font-size:25cqw;margin-top:5cqw}
+.portada .apellido{font-size:5.4cqw;margin-top:4cqw}
+.portada .ciudad{font-size:7cqw;margin-top:22cqw}
+.portada .pista{font-size:5.4cqw;margin-top:22cqw}
+/* Sin huecos entre bloques */
+.zona{padding:0}
+.hoja{margin:0;padding:9cqw 6cqw}
+.hoja::before{inset:-4cqw 0}
+.fecha-raspa{min-height:0;padding:6cqw 6cqw 4cqw}
+.portada .arco{justify-content:space-between;padding:17svh 0 5svh}
+.portada .ciudad,.portada .pista{margin-top:0}
+.portada .nombre-bloque{display:contents}
+.portada .arco .etiqueta+h1{margin-top:-6svh}
+.portada .apellido{margin-top:-8svh}
+.fecha-raspa{padding-top:0}
+.portada+.zona .tela{top:-30cqw}
+.hoja.fecha-raspa>.centro>.etiqueta{color:#fff1c9;font-size:5cqw;text-shadow:0 1px 2px #1d0630,0 0 8px #1d0630,0 0 16px #1d0630}
+
+/* Cada texto de la portada en la altura marcada por la clienta */
+.portada .arco{display:block;position:relative;width:100%;height:100vh;height:100svh;min-height:0;padding:0}
+.portada .arco>*{position:absolute;left:0;right:0;margin:0!important;translate:0 -50%;text-align:center}
+.portada .arco .etiqueta{top:21%}
+.portada .arco h1{top:36%}
+.portada .arco .apellido{top:46.5%}
+.portada .arco .ciudad{top:58.5%}
+.portada .arco .pista{top:74%}
+
+/* Fecha arriba, calendario debajo y botón al final */
+.fecha-raspa{padding:0 6cqw 16cqw;margin-top:-10cqw}
+.fecha-raspa .raspa{margin-top:0}
+.calendario{width:74cqw;margin-top:2cqw;padding:3cqw 3cqw 4cqw;background:#fdf3e2eb;border:1px solid var(--oro);border-radius:16px;color:var(--tinta);text-shadow:none}
+.cal-mes{font-family:var(--f-titulo);font-weight:700;font-size:4.8cqw;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2cqw}
+.cal-dias{display:grid;grid-template-columns:repeat(7,1fr);font-size:4cqw;line-height:1}
+.cal-dias>*{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.cal-dias b{font-family:var(--f-titulo);color:#8a5a0c;font-size:3.3cqw}
+/* El 22 va marcado con un corazón */
+.cal-dias .hoy{position:relative;z-index:0;color:#fff;font-weight:700;font-size:4.4cqw}
+.cal-dias .hoy::before{content:"";position:absolute;inset:-22%;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237b2fa8' stroke='%23b8893a' d='M12 21S2.500 15 2.500 8.500C2.500 5.500 4.800 3.500 7.300 3.500c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800 2.500 0 4.800 2 4.800 5C21.500 15 12 21 12 21Z'/%3E%3C/svg%3E") center/contain no-repeat;animation:latido 1.6s ease-in-out infinite}
+.fecha-raspa .guardar{margin-top:3cqw}
+.vestimenta{width:52cqw;height:auto;filter:drop-shadow(0 0 18px #ffe2a088)}
