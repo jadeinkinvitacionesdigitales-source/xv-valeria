@@ -5,7 +5,7 @@ window.CONFIG = {
   // WhatsApp de contacto (Panamá +507)
   whatsapp: '',
 
-  // Fecha y hora del evento (hora de Panamá, UTC-5). LA HORA ES PROVISIONAL
+  // Fecha y hora del evento (hora de Panamá, UTC-5)
   fechaEvento: '2027-01-22T20:00:00-05:00',
 
   // Carpeta de Google Drive para las fotos de los invitados (vacío: el botón no se muestra)
@@ -19,7 +19,7 @@ window.CONFIG = {
 window.INVITACION = {
   nombre: 'Valeria Arauz García',
   fechaTexto: 'Viernes 22 de enero de 2027',
-  hora: 'Hora por confirmar',
+  hora: '8:00 p. m.',
   // Google Apps Script (/exec) que guarda confirmaciones y canciones
   scriptUrl: ''
 };

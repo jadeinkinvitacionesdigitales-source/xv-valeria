@@ -239,3 +239,31 @@ main{overflow:clip}
 .cal-dias .hoy::before{content:"";position:absolute;inset:-22%;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237b2fa8' stroke='%23b8893a' d='M12 21S2.500 15 2.500 8.500C2.500 5.500 4.800 3.500 7.300 3.500c2 0 3.700 1.100 4.700 2.800 1-1.700 2.700-2.800 4.700-2.800 2.500 0 4.800 2 4.800 5C21.500 15 12 21 12 21Z'/%3E%3C/svg%3E") center/contain no-repeat;animation:latido 1.6s ease-in-out infinite}
 .fecha-raspa .guardar{margin-top:3cqw}
 .vestimenta{width:52cqw;height:auto;filter:drop-shadow(0 0 18px #ffe2a088)}
+
+/* Primera pantalla: silueta */
+.inicio{min-height:100vh;min-height:100svh;background:#24043f url(../img/silueta.jpg) center/cover no-repeat}
+.inicio .sobretitulo,.inicio h1{position:absolute;left:0;right:0;z-index:3}
+.inicio .sobretitulo{top:3svh;padding-left:.3em;font-family:var(--f-titulo);font-size:6cqw;letter-spacing:.3em;text-transform:uppercase;color:#fdeab5;text-shadow:0 2px 10px #000}
+.inicio h1{bottom:5svh;font-family:var(--f-script);font-weight:400;font-size:25cqw;line-height:1.1;color:#fdeab5;text-shadow:0 0 18px #ffb84d80,0 3px 12px #000}
+.inicio::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5svh;background:linear-gradient(transparent,var(--mezcla));pointer-events:none}
+.portada::before{-webkit-mask-image:linear-gradient(transparent,#000 26cqw,#000 calc(100% - 30cqw),transparent);mask-image:linear-gradient(transparent,#000 26cqw,#000 calc(100% - 30cqw),transparent)}
+
+/* La silueta lleva directo a la fecha */
+.inicio .quien{position:absolute;left:0;right:0;bottom:3svh;z-index:3}
+.inicio h1{position:static}
+.inicio .quien p{padding-left:.3em;font-family:var(--f-titulo);font-size:4.4cqw;letter-spacing:.3em;text-transform:uppercase;color:#fdeab5;text-shadow:0 2px 10px #000}
+.inicio+.zona .tela{top:-20cqw}
+.fecha-raspa{margin-top:0;padding-top:14cqw}
+.muestra.dorada{background:radial-gradient(circle at 35% 30%,#fff3c4,#e2b84e 55%,#9c7420);box-shadow:0 0 22px #ffd76a99}
+.muestras{display:flex;justify-content:center;gap:6cqw}
+
+/* La silueta se funde con el lago, sin franja negra */
+.inicio{position:relative;z-index:1;background:none}
+.inicio::after{content:none}
+.inicio::before{content:"";position:absolute;inset:0;z-index:0;background:url(../img/silueta.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 60%,#000c 70%,#0006 83%,transparent 95%);mask-image:linear-gradient(#000 60%,#000c 70%,#0006 83%,transparent 95%)}
+.inicio+.zona{margin-top:-34cqw}
+.inicio+.zona .tela{top:-52cqw;-webkit-mask-image:linear-gradient(#000 calc(100% - 48cqw),transparent);mask-image:linear-gradient(#000 calc(100% - 48cqw),transparent)}
+.inicio+.zona .fecha-raspa{padding-top:44cqw}
+.inicio h1,.inicio .quien p{text-shadow:0 1px 3px #2a0c47,0 0 12px #2a0c47,0 0 24px #2a0c47}
+.inicio .quien{padding:4cqw 0 2cqw;background:radial-gradient(ellipse 48% 50% at center,#3a1260b3,transparent)}
+.inicio .quien p{font-size:5cqw;font-weight:700;color:#fff6da;text-shadow:0 1px 2px #1d0630,0 0 6px #1d0630,0 0 14px #2a0c47}
